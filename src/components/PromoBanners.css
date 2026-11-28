@@ -1,0 +1,62 @@
+.promo-section { padding-top: 24px; padding-bottom: 30px; }
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.promo-banner {
+  position: relative;
+  height: 210px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--black-soft);
+  border: 1px solid rgba(201, 162, 79, 0.22);
+  display: flex;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+/* image sits on the LEFT half, fading out toward the text (right) */
+.promo-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.promo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(16, 11, 7, 0.96) 0%, rgba(16, 11, 7, 0.9) 42%, rgba(16, 11, 7, 0.45) 72%, rgba(16, 11, 7, 0.2) 100%);
+}
+
+.promo-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 40px;
+  width: 100%;
+  text-align: right;
+}
+.promo-title {
+  color: var(--on-dark);
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.promo-subtitle {
+  color: var(--gold-light);
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.promo-cta {
+  padding: 10px 24px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 760px) {
+  .promo-grid { grid-template-columns: 1fr; gap: 18px; }
+  .promo-banner { height: 190px; }
+  .promo-title { font-size: 1.7rem; }
+}

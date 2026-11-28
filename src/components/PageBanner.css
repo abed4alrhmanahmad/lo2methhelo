@@ -1,0 +1,40 @@
+.page-banner {
+  position: relative;
+  background: linear-gradient(135deg, #1a120b 0%, #0f0b07 60%, #1a120b 100%);
+  overflow: hidden;
+  padding-block: 46px;
+  text-align: center;
+  border-bottom: 1px solid rgba(201, 162, 79, 0.2);
+}
+.page-banner-ornament {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 15% 20%, rgba(201, 162, 79, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(201, 162, 79, 0.1), transparent 40%);
+  pointer-events: none;
+}
+.page-banner-inner { position: relative; z-index: 2; }
+.page-banner-flourish { color: var(--gold); display: inline-block; margin-bottom: 10px; opacity: 0.9; }
+.page-banner-title { color: var(--on-dark); font-size: 2.4rem; font-weight: 800; }
+.page-banner-sub { color: var(--on-dark-dim); margin-top: 8px; font-size: 1.02rem; }
+
+.breadcrumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: var(--on-dark-dim);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.breadcrumbs a { color: var(--gold-light); transition: color 0.18s ease; }
+.breadcrumbs a:hover { color: #fff; }
+.breadcrumbs .crumb { display: inline-flex; align-items: center; gap: 6px; }
+.breadcrumbs .crumb svg { color: rgba(201, 162, 79, 0.5); }
+.breadcrumbs .current { color: var(--on-dark-dim); }
+
+@media (max-width: 600px) {
+  .page-banner { padding-block: 34px; }
+  .page-banner-title { font-size: 1.8rem; }
+}
