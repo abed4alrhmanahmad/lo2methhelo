@@ -4,6 +4,7 @@ import PageBanner from '../components/PageBanner'
 import ProductCard from '../components/ProductCard'
 import { getOffers } from '../data/content'
 import promoOffers from '../assets/images/promo-offers.jpg'
+import bannerImg from '../assets/images/prod-nest.jpg'
 import { ChevronLeft } from '../components/Icons'
 
 export default function Offers() {
@@ -11,7 +12,12 @@ export default function Offers() {
 
   return (
     <>
-      <PageBanner title="العروض الخاصة" subtitle="وفّر أكثر على تشكيلة مختارة من حلوياتنا" crumbs={[{ label: 'العروض' }]} />
+      <PageBanner
+        title="عروضنا المميزة"
+        subtitle="وفّر أكثر على تشكيلة مختارة من حلوياتنا الفاخرة"
+        crumbs={[{ label: 'العروض' }]}
+        image={bannerImg}
+      />
 
       <div className="container page offers-page">
         <div className="offers-hero" style={{ backgroundImage: `url(${promoOffers})` }}>

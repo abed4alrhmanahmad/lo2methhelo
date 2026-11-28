@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import './FAQ.css'
 import PageBanner from '../components/PageBanner'
 import { faqs } from '../data/content'
+import bannerImg from '../assets/images/cat-oriental.jpg'
 import { PlusIcon, MinusIcon } from '../components/Icons'
 
 export default function FAQ() {
@@ -10,7 +11,12 @@ export default function FAQ() {
 
   return (
     <>
-      <PageBanner title="الأسئلة الشائعة" subtitle="كل ما تريد معرفته عن منتجاتنا وخدماتنا" crumbs={[{ label: 'الأسئلة الشائعة' }]} />
+      <PageBanner
+        title="الأسئلة الشائعة"
+        subtitle="كل ما تريد معرفته عن منتجاتنا وخدماتنا"
+        crumbs={[{ label: 'الأسئلة الشائعة' }]}
+        image={bannerImg}
+      />
 
       <div className="container page page-narrow faq-page">
         <div className="faq-list">

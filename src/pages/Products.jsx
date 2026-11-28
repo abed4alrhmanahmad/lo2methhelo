@@ -5,6 +5,7 @@ import PageBanner from '../components/PageBanner'
 import ProductCard from '../components/ProductCard'
 import { products, categories, sortOptions } from '../data/content'
 import { SearchIcon } from '../components/Icons'
+import bannerImg from '../assets/images/cat-baklava.jpg'
 
 export default function Products() {
   const [params, setParams] = useSearchParams()
@@ -39,7 +40,12 @@ export default function Products() {
 
   return (
     <>
-      <PageBanner title="جميع المنتجات" subtitle="تشكيلة كاملة من حلوياتنا الفاخرة" crumbs={[{ label: 'المنتجات' }]} />
+      <PageBanner
+        title="منتجاتنا"
+        subtitle="تشكيلة كاملة من حلوياتنا الفاخرة المحضّرة طازجة بعناية"
+        crumbs={[{ label: 'المنتجات' }]}
+        image={bannerImg}
+      />
 
       <div className="container page products-page">
         <div className="shop-toolbar">

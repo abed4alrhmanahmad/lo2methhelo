@@ -6,6 +6,24 @@
   text-align: center;
   border-bottom: 1px solid rgba(201, 162, 79, 0.2);
 }
+.page-banner-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+}
+/* Dark radial + linear wash so gold/cream text stays readable over any photo */
+.page-banner.has-image .page-banner-bg::after { content: ''; }
+.page-banner.has-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(10, 7, 4, 0.88) 0%, rgba(10, 7, 4, 0.72) 45%, rgba(10, 7, 4, 0.88) 100%),
+    radial-gradient(circle at 50% 30%, rgba(10, 7, 4, 0.3), rgba(10, 7, 4, 0.78) 75%);
+}
 .page-banner-ornament {
   position: absolute;
   inset: 0;
@@ -13,6 +31,7 @@
     radial-gradient(circle at 85% 80%, rgba(201, 162, 79, 0.1), transparent 40%);
   pointer-events: none;
 }
+.page-banner.has-image { padding-block: 64px; }
 .page-banner-inner { position: relative; z-index: 2; }
 .page-banner-flourish { color: var(--gold); display: inline-block; margin-bottom: 10px; opacity: 0.9; }
 .page-banner-title { color: var(--on-dark); font-size: 2.4rem; font-weight: 800; }

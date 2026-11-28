@@ -1,6 +1,5 @@
 import './Hero.css'
 import heroImg from '../assets/images/hero.jpg'
-import logo from '../assets/images/logo.png'
 import { Flourish, ChevronLeft } from './Icons'
 
 export default function Hero() {
@@ -8,7 +7,6 @@ export default function Hero() {
     <section className="hero" id="home">
       <div className="hero-bg" style={{ backgroundImage: `url(${heroImg})` }} />
       <div className="hero-overlay" />
-      <img src={logo} alt="" className="hero-watermark" aria-hidden="true" />
 
       <div className="container hero-content">
         <div className="hero-flourish"><Flourish /></div>

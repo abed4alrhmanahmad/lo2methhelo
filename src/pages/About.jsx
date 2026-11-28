@@ -3,6 +3,7 @@ import './About.css'
 import PageBanner from '../components/PageBanner'
 import aboutImg from '../assets/images/hero.jpg'
 import storyImg from '../assets/images/cat-oriental.jpg'
+import bannerImg from '../assets/images/prod-barazek.jpg'
 import { LeafIcon, TruckIcon, GiftIcon, StarIcon, ChevronLeft } from '../components/Icons'
 
 const features = [
@@ -22,7 +23,12 @@ const stats = [
 export default function About() {
   return (
     <>
-      <PageBanner title="من نحن" subtitle="قصة شغف بالحلويات العربية الأصيلة" crumbs={[{ label: 'من نحن' }]} />
+      <PageBanner
+        title="قصتنا"
+        subtitle="قصة شغف بالحلويات العربية الأصيلة منذ البداية"
+        crumbs={[{ label: 'من نحن' }]}
+        image={bannerImg}
+      />
 
       <div className="container page about-page">
         <div className="about-intro">

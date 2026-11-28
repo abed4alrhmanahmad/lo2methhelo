@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './Contact.css'
 import PageBanner from '../components/PageBanner'
 import { site } from '../data/content'
+import bannerImg from '../assets/images/prod-basbousa.jpg'
 import {
   PhoneIcon, WhatsappIcon, EnvelopeIcon, MapPinIcon, ClockIcon, CheckCircle,
   InstagramIcon, FacebookIcon, TiktokIcon, YoutubeIcon
@@ -35,7 +36,12 @@ export default function Contact() {
 
   return (
     <>
-      <PageBanner title="تواصل معنا" subtitle="يسعدنا تواصلك معنا في أي وقت" crumbs={[{ label: 'تواصل معنا' }]} />
+      <PageBanner
+        title="تواصل معنا"
+        subtitle="يسعدنا تواصلك معنا في أي وقت، نحن هنا لمساعدتك"
+        crumbs={[{ label: 'تواصل معنا' }]}
+        image={bannerImg}
+      />
 
       <div className="container page contact-page">
         <div className="contact-grid">

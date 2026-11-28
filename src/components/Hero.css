@@ -22,19 +22,6 @@
     linear-gradient(0deg, rgba(14, 10, 6, 0.55) 0%, rgba(14, 10, 6, 0.1) 35%);
 }
 
-.hero-watermark {
-  position: absolute;
-  top: 50%;
-  left: 30%;
-  transform: translateY(-54%);
-  width: 250px;
-  height: 250px;
-  object-fit: contain;
-  opacity: 0.16;
-  filter: drop-shadow(0 0 26px rgba(201, 162, 79, 0.5));
-  pointer-events: none;
-}
-
 .hero-content {
   position: relative;
   z-index: 2;
@@ -82,14 +69,12 @@
   .hero { height: 460px; }
   .hero-title { font-size: 2.8rem; }
   .hero-title-accent { font-size: 2rem; }
-  .hero-watermark { width: 190px; height: 190px; left: 24%; }
 }
 
 @media (max-width: 600px) {
   .hero { height: 400px; }
   .hero-title { font-size: 2.1rem; }
   .hero-title-accent { font-size: 1.5rem; }
-  .hero-watermark { opacity: 0.08; width: 150px; height: 150px; }
   .hero-wave svg { height: 60px; }
   .hero-content { align-items: center; text-align: center; }
 }

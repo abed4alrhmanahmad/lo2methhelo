@@ -1,9 +1,15 @@
 import PageBanner from '../components/PageBanner'
+import bannerImg from '../assets/images/promo-gift.jpg'
 
 export default function ShippingReturns() {
   return (
     <>
-      <PageBanner title="الشحن والإرجاع" subtitle="سياسة التوصيل والاستبدال" crumbs={[{ label: 'الشحن والإرجاع' }]} />
+      <PageBanner
+        title="الشحن والإرجاع"
+        subtitle="سياسة التوصيل والاستبدال"
+        crumbs={[{ label: 'الشحن والإرجاع' }]}
+        image={bannerImg}
+      />
       <div className="container page page-narrow">
         <div className="placeholder-note">
           هذه السياسة نموذج قابل للتحديث. يُرجى استبدال المحتوى بسياسة الشحن والإرجاع الفعلية الخاصة بالمتجر.

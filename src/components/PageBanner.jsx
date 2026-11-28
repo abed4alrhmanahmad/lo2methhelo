@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom'
 import './PageBanner.css'
 import { Flourish, ChevronLeft } from './Icons'
 
-export default function PageBanner({ title, subtitle, crumbs = [] }) {
+export default function PageBanner({ title, subtitle, crumbs = [], image }) {
   return (
-    <section className="page-banner">
+    <section className={`page-banner${image ? ' has-image' : ''}`}>
+      {image && <div className="page-banner-bg" style={{ backgroundImage: `url(${image})` }} />}
       <div className="page-banner-ornament" aria-hidden="true" />
       <div className="container page-banner-inner">
         <span className="page-banner-flourish"><Flourish width={150} /></span>
