@@ -5,12 +5,12 @@
 // ============================================================
 
 import catBaklava from '../assets/images/cat-baklava.jpg'
-import catOriental from '../assets/images/cat-oriental.jpg'
+import catPastriesOriental from '../assets/images/cat-pastries-oriental.jpg'
 import catCake from '../assets/images/cat-cake.jpg'
 import catAssorted from '../assets/images/cat-assorted.jpg'
 
 import prodBaklava from '../assets/images/prod-baklava.jpg'
-import prodKunafa from '../assets/images/prod-kunafa.jpg'
+import prodKunafaPistachio from '../assets/images/prod-kunafa.jpg'
 import prodNest from '../assets/images/prod-nest.jpg'
 import prodOriental from '../assets/images/cat-oriental.jpg'
 import prodBasbousa from '../assets/images/prod-basbousa.jpg'
@@ -19,7 +19,7 @@ import prodCake from '../assets/images/prod-cake.jpg'
 import prodTorte from '../assets/images/prod-torte.jpg'
 import prodCakeSel from '../assets/images/cat-cake.jpg'
 import prodMaamoul from '../assets/images/prod-maamoul.jpg'
-import prodNuts from '../assets/images/prod-nuts.jpg'
+import prodKunafaCream from '../assets/images/prod-kunafa-cream.jpg'
 import prodChocodates from '../assets/images/prod-chocodates.jpg'
 
 export const CURRENCY = '$'
@@ -36,7 +36,7 @@ export const navLinks = [
 // ---- Categories (RTL: first item renders at the right) ----
 export const categories = [
   { id: 'baklava', name: 'بقلاوة', image: catBaklava },
-  { id: 'oriental', name: 'معجنات وحلويات شرقية', image: catOriental },
+  { id: 'oriental', name: 'معجنات شرقية', image: catPastriesOriental },
   { id: 'cake', name: 'كيك وتورتة', image: catCake },
   { id: 'assorted', name: 'حلويات متنوعة', image: catAssorted }
 ]
@@ -64,7 +64,7 @@ export const products = [
     name: 'كنافة بالفستق',
     category: 'baklava',
     price: 15,
-    image: prodKunafa,
+    image: prodKunafaPistachio,
     short: 'كنافة ناعمة مزينة بالفستق المطحون والقطر.',
     description:
       'كنافة شهية بعجينة ذهبية مقرمشة محشوة بالقشطة الطازجة ومغطاة بالفستق المطحون والقطر الطبيعي. مثالية لكل المناسبات.',
@@ -180,14 +180,14 @@ export const products = [
   },
   {
     id: 11,
-    slug: 'mixed-nuts',
-    name: 'مكسرات مشكلة فاخرة',
+    slug: 'kunafa-cream',
+    name: 'كنافة',
     category: 'assorted',
     price: 24,
-    image: prodNuts,
-    short: 'تشكيلة مكسرات محمّصة فاخرة.',
+    image: prodKunafaCream,
+    short: 'كنافة ذهبية مقرمشة بحشوة القشطة الطازجة.',
     description:
-      'تشكيلة فاخرة من المكسرات المحمّصة تشمل الفستق الحلبي واللوز والكاجو والبندق. مثالية للضيافة والهدايا الراقية.',
+      'كنافة فاخرة بعجينة ذهبية مقرمشة من الخارج وطرية من الداخل، محشوة بالقشطة الطازجة ومزينة بالفستق الحلبي المطحون. تُقدّم دافئة لتجربة أصيلة لا تُنسى.',
     weight: '750 غرام',
     tags: ['bestseller']
   },
@@ -210,7 +210,7 @@ export const products = [
 // ---- Selectors ----
 export const getProductBySlug = (slug) => products.find((p) => p.slug === slug)
 export const getLatest = () =>
-  ['baklava-pistachio', 'mixed-nuts', 'maamoul-dates', 'chocolate-cake'].map(getProductBySlug)
+  ['baklava-pistachio', 'kunafa-cream', 'maamoul-dates', 'chocolate-cake'].map(getProductBySlug)
 export const getOffers = () => products.filter((p) => p.oldPrice)
 export const getRelated = (product, count = 4) =>
   products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, count)
@@ -226,7 +226,7 @@ export const sortOptions = [
 export const faqs = [
   {
     q: 'ما هي أنواع الحلويات المتوفرة لديكم؟',
-    a: 'نوفّر تشكيلة واسعة من الحلويات العربية الفاخرة تشمل البقلاوة والكنافة وعش البلبل والمعمول والبسبوسة والبرازق، بالإضافة إلى الكيك والتورتة والمكسرات المشكّلة والتمر المغطى بالشوكولا.'
+    a: 'نوفّر تشكيلة واسعة من الحلويات العربية الفاخرة تشمل البقلاوة والكنافة وعش البلبل والمعمول والبسبوسة والبرازق، بالإضافة إلى الكيك والتورتة والتمر المغطى بالشوكولا.'
   },
   {
     q: 'كيف يمكنني إتمام الطلب؟',
