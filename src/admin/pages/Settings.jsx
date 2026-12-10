@@ -63,7 +63,7 @@ export default function AdminSettings() {
             <div className="afield"><label>الهاتف (رابط الاتصال)</label><input value={form.phone_link} onChange={(e) => set('phone_link', e.target.value)} dir="ltr" placeholder="+96170000000" /><span className="hint">يُستخدم في رابط الاتصال tel:</span></div>
           </div>
           <div className="row2">
-            <div className="afield"><label>رقم واتساب</label><input value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} dir="ltr" placeholder="96170000000" /></div>
+            <div className="afield"><label>رقم واتساب</label><input value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} dir="ltr" placeholder="+961 81 121 965" /><span className="hint">أدخل رقم الواتساب مع رمز الدولة، مثال: +961 81 121 965</span></div>
             <div className="afield"><label>البريد الإلكتروني</label><input value={form.email} onChange={(e) => set('email', e.target.value)} dir="ltr" /></div>
           </div>
           <div className="afield"><label>العنوان</label><input value={form.address_display} onChange={(e) => set('address_display', e.target.value)} /></div>

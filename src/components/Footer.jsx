@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import './Footer.css'
 import logo from '../assets/images/logo.png'
 import { useContent } from '../context/ContentContext'
+import { whatsappUrl } from '../utils/whatsapp'
 import {
   Mandala, InstagramIcon, FacebookIcon, TiktokIcon, YoutubeIcon,
   PhoneIcon, WhatsappIcon, EnvelopeIcon
@@ -75,7 +76,7 @@ export default function Footer() {
           <ul className="footer-contact">
             <li><a href={`tel:${site.phoneLink}`}><PhoneIcon size={17} /><span>{site.phoneDisplay}</span></a></li>
             <li>
-              <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
+              <a href={whatsappUrl(site.whatsapp) || '#'} target="_blank" rel="noreferrer">
                 <WhatsappIcon size={17} /><span>واتساب</span>
               </a>
             </li>

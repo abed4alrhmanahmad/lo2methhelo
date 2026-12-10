@@ -2,6 +2,7 @@ import { useState } from 'react'
 import './Contact.css'
 import PageBanner from '../components/PageBanner'
 import { useContent } from '../context/ContentContext'
+import { whatsappUrl } from '../utils/whatsapp'
 import { api } from '../api/client'
 import bannerImg from '../assets/images/prod-basbousa.jpg'
 import {
@@ -71,7 +72,7 @@ export default function Contact() {
               <span className="contact-ic"><PhoneIcon size={22} /></span>
               <div><strong>الهاتف</strong><span>{site.phoneDisplay}</span></div>
             </a>
-            <a className="contact-card" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noreferrer">
+            <a className="contact-card" href={whatsappUrl(site.whatsapp) || '#'} target="_blank" rel="noreferrer">
               <span className="contact-ic"><WhatsappIcon size={22} /></span>
               <div><strong>واتساب</strong><span>تواصل مباشر عبر واتساب</span></div>
             </a>
