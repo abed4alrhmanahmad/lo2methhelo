@@ -48,6 +48,7 @@ export default function Products() {
         subtitle={cb.subtitle || 'تشكيلة كاملة من حلوياتنا الفاخرة المحضّرة طازجة بعناية'}
         crumbs={[{ label: 'المنتجات' }]}
         image={cb.image_url || bannerImg}
+        visible={cb.visible}
       />
 
       <div className="container page products-page">

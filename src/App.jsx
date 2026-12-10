@@ -46,9 +46,11 @@ import AdminOrders from './admin/pages/Orders'
 import AdminMessages from './admin/pages/Messages'
 import AdminSubscribers from './admin/pages/Subscribers'
 import AdminSettings from './admin/pages/Settings'
+import AdminSecurity from './admin/pages/Security'
 import AdminNotFound from './admin/pages/NotFound'
 import MediaLibrary from './admin/pages/MediaLibrary'
 import HomepageHero from './admin/pages/HomepageHero'
+import PageHeroes from './admin/pages/PageHeroes'
 import HomepageBanners from './admin/pages/HomepageBanners'
 import HomepageSections from './admin/pages/HomepageSections'
 import PageAbout from './admin/pages/PageAbout'
@@ -127,7 +129,9 @@ export default function App() {
             <Route path="messages" element={<AdminMessages />} />
             <Route path="subscribers" element={<AdminSubscribers />} />
             <Route path="settings" element={<AdminSettings />} />
+            <Route path="security" element={<AdminSecurity />} />
             <Route path="media" element={<MediaLibrary />} />
+            <Route path="page-heroes" element={<PageHeroes />} />
             {/* Homepage manager */}
             <Route path="homepage/hero" element={<HomepageHero />} />
             <Route path="homepage/banners" element={<HomepageBanners />} />

@@ -12,6 +12,20 @@ export const loginSchema = z.object({
   password: z.string().min(1).max(200),
 })
 
+// Strong password: >= 10 chars with lower, upper and a digit.
+const strongPassword = z
+  .string()
+  .min(10, 'كلمة المرور يجب ألا تقل عن 10 أحرف')
+  .max(200)
+  .regex(/[a-z]/, 'يجب أن تحتوي كلمة المرور على حرف صغير')
+  .regex(/[A-Z]/, 'يجب أن تحتوي كلمة المرور على حرف كبير')
+  .regex(/[0-9]/, 'يجب أن تحتوي كلمة المرور على رقم')
+
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'كلمة المرور الحالية مطلوبة').max(200),
+  newPassword: strongPassword,
+})
+
 export const categorySchema = z.object({
   slug,
   name: z.string().trim().min(1).max(120),

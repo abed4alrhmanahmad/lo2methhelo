@@ -59,6 +59,7 @@ export default function Contact() {
         subtitle={cb.subtitle || 'يسعدنا تواصلك معنا في أي وقت، نحن هنا لمساعدتك'}
         crumbs={[{ label: cb.title || 'تواصل معنا' }]}
         image={cb.image_url || bannerImg}
+        visible={cb.visible}
       />
 
       <div className="container page contact-page">

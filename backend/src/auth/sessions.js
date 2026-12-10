@@ -44,6 +44,17 @@ export async function destroySession(token) {
   await query('DELETE FROM sessions WHERE id = $1', [hashToken(token)])
 }
 
+// Invalidate every session for an admin EXCEPT the current one (keepToken),
+// e.g. after a password change. If no keepToken is given, all are removed.
+export async function destroyOtherAdminSessions(adminUserId, keepToken) {
+  const keepId = keepToken ? hashToken(keepToken) : null
+  if (keepId) {
+    await query('DELETE FROM sessions WHERE admin_user_id = $1 AND id <> $2', [adminUserId, keepId])
+  } else {
+    await query('DELETE FROM sessions WHERE admin_user_id = $1', [adminUserId])
+  }
+}
+
 export function cookieOptions(expires) {
   return {
     httpOnly: true,

@@ -2,7 +2,9 @@ import { Link } from 'react-router-dom'
 import './PageBanner.css'
 import { Flourish, ChevronLeft } from './Icons'
 
-export default function PageBanner({ title, subtitle, crumbs = [], image }) {
+export default function PageBanner({ title, subtitle, crumbs = [], image, visible = true }) {
+  // Admin can hide a page's hero from the CMS (banner.visible === false).
+  if (visible === false) return null
   return (
     <section className={`page-banner${image ? ' has-image' : ''}`}>
       {image && <div className="page-banner-bg" style={{ backgroundImage: `url(${image})` }} />}

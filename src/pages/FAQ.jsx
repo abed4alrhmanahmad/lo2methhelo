@@ -18,6 +18,7 @@ export default function FAQ() {
         subtitle={cb.subtitle || 'كل ما تريد معرفته عن منتجاتنا وخدماتنا'}
         crumbs={[{ label: cb.title || 'الأسئلة الشائعة' }]}
         image={cb.image_url || bannerImg}
+        visible={cb.visible}
       />
 
       <div className="container page page-narrow faq-page">

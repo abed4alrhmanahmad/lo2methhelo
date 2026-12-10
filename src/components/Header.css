@@ -127,7 +127,9 @@
 
 /* ---- mobile menu ---- */
 .menu-toggle { display: none; }
-.burger { position: relative; width: 20px; height: 14px; }
+/* Larger, comfortable touch target on phones (>= 48x48 CSS px). */
+.menu-toggle { width: 48px; height: 48px; flex: 0 0 auto; }
+.burger { position: relative; width: 24px; height: 16px; }
 .burger span {
   position: absolute;
   left: 0;
@@ -138,11 +140,11 @@
   transition: transform 0.25s ease, opacity 0.2s ease;
 }
 .burger span:nth-child(1) { top: 0; }
-.burger span:nth-child(2) { top: 6px; }
-.burger span:nth-child(3) { top: 12px; }
-.burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger span:nth-child(2) { top: 7px; }
+.burger span:nth-child(3) { top: 14px; }
+.burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .burger.open span:nth-child(2) { opacity: 0; }
-.burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .mobile-nav {
   background: var(--black-soft);

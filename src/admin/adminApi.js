@@ -65,4 +65,8 @@ export const adminApi = {
   // Content blocks
   getContent: (key) => api.get(`/admin/content/${key}`),
   saveContent: (key, data) => api.put(`/admin/content/${key}`, { data }),
+
+  // Admin account security (base is /api, so this hits /api/auth/change-password)
+  changePassword: (currentPassword, newPassword) =>
+    api.post('/auth/change-password', { currentPassword, newPassword }),
 }

@@ -21,6 +21,7 @@ export default function Offers() {
         subtitle={cb.subtitle || 'وفّر أكثر على تشكيلة مختارة من حلوياتنا الفاخرة'}
         crumbs={[{ label: 'العروض' }]}
         image={cb.image_url || bannerImg}
+        visible={cb.visible}
       />
 
       <div className="container page offers-page">

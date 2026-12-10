@@ -27,7 +27,7 @@ export default function Terms() {
   const banner = c.banner || fallback.banner
   return (
     <>
-      <PageBanner title={banner.title} subtitle={banner.subtitle} crumbs={[{ label: banner.title }]} image={banner.image_url} />
+      <PageBanner title={banner.title} subtitle={banner.subtitle} crumbs={[{ label: banner.title }]} image={banner.image_url} visible={banner.visible} />
       <div className="container page page-narrow">
         {c.note && <div className="placeholder-note">{c.note}</div>}
         <ProseBlocks blocks={c.blocks || fallback.blocks} />

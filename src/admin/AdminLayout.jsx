@@ -10,6 +10,7 @@ const nav = [
   { to: '/admin/homepage/hero', label: 'القسم الرئيسي' },
   { to: '/admin/homepage/banners', label: 'البانرات الترويجية' },
   { to: '/admin/homepage/sections', label: 'إعدادات الأقسام' },
+  { to: '/admin/page-heroes', label: 'أقسام الصفحات' },
   { sep: 'المتجر' },
   { to: '/admin/products', label: 'المنتجات' },
   { to: '/admin/categories', label: 'الفئات' },
@@ -29,6 +30,7 @@ const nav = [
   { to: '/admin/subscribers', label: 'المشتركون' },
   { sep: 'الإعدادات' },
   { to: '/admin/settings', label: 'إعدادات الموقع' },
+  { to: '/admin/security', label: 'الأمان وكلمة المرور' },
 ]
 
 export default function AdminLayout() {

@@ -57,6 +57,7 @@ export default function About() {
         subtitle={banner.subtitle}
         crumbs={[{ label: 'من نحن' }]}
         image={banner.image_url}
+        visible={banner.visible}
       />
 
       <div className="container page about-page">

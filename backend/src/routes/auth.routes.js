@@ -1,10 +1,11 @@
 import { Router } from 'express'
 import rateLimit from 'express-rate-limit'
-import { loginSchema } from '../validators/schemas.js'
+import { loginSchema, changePasswordSchema } from '../validators/schemas.js'
 import { Admins } from '../repositories/admin.repo.js'
-import { verifyPassword } from '../auth/password.js'
-import { createSession, destroySession, cookieOptions, COOKIE_NAME } from '../auth/sessions.js'
+import { verifyPassword, hashPassword } from '../auth/password.js'
+import { createSession, destroySession, destroyOtherAdminSessions, cookieOptions, COOKIE_NAME } from '../auth/sessions.js'
 import { getSession } from '../auth/sessions.js'
+import { requireAdmin } from '../middleware/auth.js'
 import { ok, fail, asyncHandler } from '../utils/http.js'
 
 const router = Router()
@@ -15,6 +16,14 @@ const loginLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, error: { message: 'Too many login attempts, try again later' } },
+})
+
+const changePwLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, error: { message: 'Too many attempts, try again later' } },
 })
 
 router.post(
@@ -41,6 +50,34 @@ router.post(
     await destroySession(token)
     res.clearCookie(COOKIE_NAME, { path: '/' })
     return ok(res, { loggedOut: true })
+  })
+)
+
+// Change the authenticated admin's own password. The admin id comes from the
+// verified session only (req.admin) — never from the request body.
+router.post(
+  '/change-password',
+  changePwLimiter,
+  requireAdmin,
+  asyncHandler(async (req, res) => {
+    const { currentPassword, newPassword } = changePasswordSchema.parse(req.body)
+    const admin = await Admins.getById(req.admin.adminId)
+    if (!admin) return fail(res, 401, 'Authentication required')
+
+    const valid = await verifyPassword(admin.password_hash, currentPassword)
+    if (!valid) return fail(res, 400, 'كلمة المرور الحالية غير صحيحة')
+
+    if (await verifyPassword(admin.password_hash, newPassword)) {
+      return fail(res, 400, 'كلمة المرور الجديدة يجب أن تختلف عن الحالية')
+    }
+
+    const newHash = await hashPassword(newPassword)
+    await Admins.updatePasswordHash(admin.id, newHash)
+
+    // Invalidate all other sessions for this admin; keep the current one valid.
+    await destroyOtherAdminSessions(admin.id, req.cookies?.[COOKIE_NAME])
+
+    return ok(res, { changed: true })
   })
 )
 

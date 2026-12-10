@@ -73,9 +73,11 @@ export default function Header() {
               <span className="cart-badge">{count}</span>
             </Link>
             <button
+              type="button"
               className="icon-btn menu-toggle"
-              aria-label="القائمة"
+              aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
               aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
               onClick={() => setMenuOpen((v) => !v)}
             >
               <span className={`burger${menuOpen ? ' open' : ''}`}>
@@ -87,7 +89,7 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <nav className="mobile-nav" aria-label="قائمة الجوال">
+        <nav className="mobile-nav" id="mobile-nav" aria-label="قائمة الجوال">
           <ul>
             {navLinks.map((link) => (
               <li key={link.label}>
