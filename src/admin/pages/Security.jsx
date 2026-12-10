@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { adminApi } from '../adminApi'
 import { useToast } from '../ui'
+import { useAdminAuth } from '../AdminAuthContext'
 
 // Simple password input with a show/hide toggle.
 function PwField({ label, value, onChange, autoComplete }) {
@@ -40,6 +41,67 @@ function policyError(pw) {
   return ''
 }
 
+function EmailSection() {
+  const toast = useToast()
+  const { admin, refresh } = useAdminAuth()
+  const [newEmail, setNewEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  const submit = async (e) => {
+    e.preventDefault()
+    setError('')
+    const email = newEmail.trim().toLowerCase()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('أدخل بريداً إلكترونياً صالحاً'); return }
+    if (!password) { setError('أدخل كلمة المرور الحالية للتأكيد'); return }
+    if (admin?.email && email === admin.email.toLowerCase()) { setError('البريد الإلكتروني الجديد مطابق للحالي'); return }
+
+    setSaving(true)
+    try {
+      await adminApi.changeEmail(email, password)
+      toast.ok('تم تغيير البريد الإلكتروني بنجاح')
+      setNewEmail(''); setPassword('')
+      await refresh() // reflect the new email in the UI
+    } catch (ex) {
+      setError(ex.message || 'تعذّر تغيير البريد الإلكتروني')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="admin-panel" style={{ marginBottom: 20 }}>
+      <div className="admin-panel-head"><h2>تغيير البريد الإلكتروني</h2></div>
+      <div style={{ padding: 22 }}>
+        <p className="admin-note" style={{ marginBottom: 18 }}>
+          يُستخدم البريد الإلكتروني لتسجيل الدخول إلى لوحة الإدارة. بعد التغيير بنجاح
+          سيتم إنهاء أي جلسات أخرى مفتوحة بهذا الحساب، وتبقى جلستك الحالية فعّالة.
+        </p>
+        <form className="admin-form" onSubmit={submit} style={{ maxWidth: 520 }}>
+          <div className="afield">
+            <label>البريد الإلكتروني الحالي</label>
+            <input value={admin?.email || ''} readOnly dir="ltr" style={{ background: '#f4ece0' }} />
+          </div>
+          <div className="afield">
+            <label>البريد الإلكتروني الجديد</label>
+            <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} dir="ltr" autoComplete="email" />
+          </div>
+          <PwField label="كلمة المرور الحالية (للتأكيد)" value={password} onChange={setPassword} autoComplete="current-password" />
+
+          {error && <div className="admin-error" style={{ marginBottom: 12 }}>{error}</div>}
+
+          <div className="admin-form-actions">
+            <button type="submit" className="ab ab-gold" disabled={saving}>
+              {saving ? 'جارٍ الحفظ...' : 'تغيير البريد الإلكتروني'}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
 export default function Security() {
   const toast = useToast()
   const [current, setCurrent] = useState('')
@@ -70,6 +132,8 @@ export default function Security() {
   }
 
   return (
+    <>
+    <EmailSection />
     <div className="admin-panel">
       <div className="admin-panel-head"><h2>الأمان — تغيير كلمة المرور</h2></div>
       <div style={{ padding: 22 }}>
@@ -96,5 +160,6 @@ export default function Security() {
         </form>
       </div>
     </div>
+    </>
   )
 }

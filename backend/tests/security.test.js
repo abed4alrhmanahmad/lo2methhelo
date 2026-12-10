@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { changePasswordSchema } from '../src/validators/schemas.js'
+import { changePasswordSchema, changeEmailSchema } from '../src/validators/schemas.js'
 
 test('changePasswordSchema accepts a strong new password', () => {
   const v = changePasswordSchema.parse({
@@ -38,4 +38,17 @@ test('changePasswordSchema requires a non-empty current password', () => {
   assert.throws(() => changePasswordSchema.parse({
     currentPassword: '', newPassword: 'NewStrong123',
   }))
+})
+
+test('changeEmailSchema accepts + normalizes a valid email (trim + lowercase)', () => {
+  const v = changeEmailSchema.parse({ newEmail: '  Admin@Example.COM ', currentPassword: 'x' })
+  assert.equal(v.newEmail, 'admin@example.com')
+})
+
+test('changeEmailSchema rejects an invalid email', () => {
+  assert.throws(() => changeEmailSchema.parse({ newEmail: 'not-an-email', currentPassword: 'x' }))
+})
+
+test('changeEmailSchema requires a confirmation password', () => {
+  assert.throws(() => changeEmailSchema.parse({ newEmail: 'a@b.com', currentPassword: '' }))
 })

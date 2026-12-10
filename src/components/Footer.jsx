@@ -95,6 +95,15 @@ export default function Footer() {
           ))}
         </ul>
       </div>
+
+      <div className="footer-credit">
+        <div className="container">
+          <span className="footer-credit-line">Designed &amp; Developed by Abed Alrhman Ahmad</span>
+          <span className="footer-credit-line">
+            Contact: <a href="tel:+96181121965" dir="ltr">+961 81 121 965</a>
+          </span>
+        </div>
+      </div>
     </footer>
   )
 }

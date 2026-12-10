@@ -17,7 +17,16 @@ export const Admins = {
     return rows[0] || null
   },
   async updatePasswordHash(id, passwordHash) {
-    await query('UPDATE admin_users SET password_hash = $1 WHERE id = $2', [passwordHash, id])
+    await query('UPDATE admin_users SET password_hash = $1, updated_at = NOW() WHERE id = $2', [passwordHash, id])
+  },
+  // Updates only this admin's email. Relies on the UNIQUE(email) constraint;
+  // a duplicate raises Postgres error 23505 which the caller maps to a 409.
+  async updateEmail(id, email) {
+    const { rows } = await query(
+      'UPDATE admin_users SET email = $1, updated_at = NOW() WHERE id = $2 RETURNING id, email, name',
+      [email, id]
+    )
+    return rows[0] || null
   },
   async count() {
     const { rows } = await query('SELECT COUNT(*)::int AS n FROM admin_users')

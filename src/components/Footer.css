@@ -87,6 +87,34 @@
 .footer-links a:hover { color: var(--gold-light); }
 .footer-links .sep { color: rgba(201, 162, 79, 0.4); }
 
+/* Subtle developer credit — very bottom, muted, non-dominant */
+.footer-credit {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(201, 162, 79, 0.08);
+  padding-block: 12px 16px;
+  text-align: center;
+}
+.footer-credit-line {
+  display: inline-block;
+  color: #7d7161;
+  font-size: 0.74rem;
+  letter-spacing: 0.2px;
+  line-height: 1.8;
+}
+.footer-credit-line + .footer-credit-line { margin-inline-start: 10px; }
+.footer-credit a {
+  color: #a68b5f;
+  direction: ltr;
+  unicode-bidi: isolate;
+  transition: color 0.18s ease;
+}
+.footer-credit a:hover { color: var(--gold-light); }
+@media (max-width: 480px) {
+  .footer-credit-line { display: block; }
+  .footer-credit-line + .footer-credit-line { margin-inline-start: 0; }
+}
+
 @media (max-width: 860px) {
   .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
   .footer-brand { grid-column: 1 / -1; }

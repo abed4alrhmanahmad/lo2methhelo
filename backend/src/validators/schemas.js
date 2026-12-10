@@ -26,6 +26,11 @@ export const changePasswordSchema = z.object({
   newPassword: strongPassword,
 })
 
+export const changeEmailSchema = z.object({
+  newEmail: z.string().trim().toLowerCase().email('بريد إلكتروني غير صالح').max(200),
+  currentPassword: z.string().min(1, 'كلمة المرور الحالية مطلوبة').max(200),
+})
+
 export const categorySchema = z.object({
   slug,
   name: z.string().trim().min(1).max(120),
