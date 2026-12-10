@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import './Footer.css'
 import logo from '../assets/images/logo.png'
-import { site } from '../data/content'
+import { useContent } from '../context/ContentContext'
 import {
   Mandala, InstagramIcon, FacebookIcon, TiktokIcon, YoutubeIcon,
   PhoneIcon, WhatsappIcon, EnvelopeIcon
@@ -28,6 +28,9 @@ const bottomLinks = [
 ]
 
 export default function Footer() {
+  const { site } = useContent()
+  const logoSrc = site.logoUrl || logo
+  const about = site.footerAbout || `${site.tagline}. نقدّم أجود الحلويات العربية المحضّرة طازجة يومياً بأيادٍ خبيرة.`
   return (
     <footer className="site-footer">
       <span className="footer-mandala right" aria-hidden="true"><Mandala size={160} /></span>
@@ -35,8 +38,8 @@ export default function Footer() {
 
       <div className="container footer-top">
         <div className="footer-col footer-brand">
-          <img src={logo} alt="لقمة حلو" className="footer-logo" />
-          <p className="footer-about">{site.tagline}. نقدّم أجود الحلويات العربية المحضّرة طازجة يومياً بأيادٍ خبيرة.</p>
+          <img src={logoSrc} alt="لقمة حلو" className="footer-logo" />
+          <p className="footer-about">{about}</p>
           <div className="footer-social">
             {site.socials.map((s) => {
               const Icon = socialIcon[s.key]

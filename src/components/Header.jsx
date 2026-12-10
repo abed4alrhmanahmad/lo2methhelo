@@ -4,6 +4,8 @@ import './Header.css'
 import logo from '../assets/images/logo.png'
 import { navLinks } from '../data/content'
 import { useCart } from '../context/CartContext'
+import { useContent } from '../context/ContentContext'
+import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { SearchIcon, UserIcon, CartIcon } from './Icons'
 
 export default function Header() {
@@ -11,6 +13,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const navigate = useNavigate()
   const { count } = useCart()
+  const { site } = useContent()
+  const { isAuthenticated, customer } = useCustomerAuth()
+  const logoSrc = site.logoUrl || logo
+  const accountTo = isAuthenticated ? '/account' : '/login'
 
   const submitSearch = (e) => {
     e.preventDefault()
@@ -24,7 +30,7 @@ export default function Header() {
       <div className="container header-inner">
         <div className="header-brandnav">
           <Link to="/" className="brand" aria-label="لقمة حلو">
-            <img src={logo} alt="لقمة حلو" className="brand-logo" />
+            <img src={logoSrc} alt="لقمة حلو" className="brand-logo" />
           </Link>
 
           <nav className="main-nav" aria-label="التنقل الرئيسي">
@@ -59,7 +65,7 @@ export default function Header() {
           </form>
 
           <div className="header-actions">
-            <Link to="/about" className="icon-btn" aria-label="حسابي">
+            <Link to={accountTo} className="icon-btn" aria-label={isAuthenticated ? 'حسابي' : 'تسجيل الدخول'} title={isAuthenticated && customer ? customer.name : 'تسجيل الدخول'}>
               <UserIcon />
             </Link>
             <Link to="/cart" className="icon-btn cart-btn" aria-label="سلة التسوق">
@@ -95,6 +101,15 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <NavLink
+                to={accountTo}
+                className={({ isActive }) => `mobile-link${isActive ? ' active' : ''}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {isAuthenticated ? 'حسابي' : 'تسجيل الدخول'}
+              </NavLink>
+            </li>
           </ul>
           <form className="mobile-search" onSubmit={submitSearch}>
             <input

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import './ProductDetails.css'
-import { getProductBySlug, getRelated, categoryName, CURRENCY } from '../data/content'
+import { CURRENCY } from '../data/content'
+import { useContent } from '../context/ContentContext'
 import { useCart } from '../context/CartContext'
 import ProductCard from '../components/ProductCard'
 import {
@@ -12,6 +13,7 @@ import {
 export default function ProductDetails() {
   const { slug } = useParams()
   const navigate = useNavigate()
+  const { getProductBySlug, getRelated, categoryName } = useContent()
   const product = getProductBySlug(slug)
   const { addItem } = useCart()
   const [qty, setQty] = useState(1)

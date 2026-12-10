@@ -135,3 +135,26 @@ input { font-family: inherit; }
 
 .chevron { transition: transform 0.2s ease; }
 .btn-outline:hover .chevron, .btn-gold:hover .chevron { transform: translateX(-4px); }
+
+/* ===========================================================
+   Responsive safety nets (responsiveness only — no redesign)
+   =========================================================== */
+
+/* Prevent long unbroken strings (URLs, emails) from forcing overflow. */
+p, h1, h2, h3, a, span, li, td, label { overflow-wrap: break-word; }
+
+/* Section heading: keep the flanking gold rules from overflowing narrow screens. */
+@media (max-width: 600px) {
+  .section-head { gap: 12px; margin-bottom: 28px; }
+  .section-head h2 { font-size: 1.5rem; white-space: normal; text-align: center; }
+  .section-head .rule { width: 48px; }
+}
+@media (max-width: 380px) {
+  .section-head .rule { width: 28px; }
+}
+
+/* Tighter gutters on very small phones so 320px content never clips. */
+@media (max-width: 380px) {
+  .container { padding-inline: 16px; }
+  .section { padding-block: 40px; }
+}

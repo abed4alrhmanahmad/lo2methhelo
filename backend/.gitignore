@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+# user-uploaded images (seed images under uploads/ are committed individually)
+uploads/user/

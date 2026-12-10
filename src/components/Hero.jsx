@@ -1,21 +1,32 @@
 import './Hero.css'
-import heroImg from '../assets/images/hero.jpg'
 import { Flourish, ChevronLeft } from './Icons'
+import { useContent } from '../context/ContentContext'
+import heroFallback from '../assets/images/hero.jpg'
 
 export default function Hero() {
+  const { block } = useContent()
+  const h = block('home.hero', {})
+  if (h.is_visible === false) return null
+
+  const image = h.image_url || heroFallback
+  const line1 = h.title_line1 ?? 'حلويات عربية فاخرة'
+  const line2 = h.title_line2 ?? 'بمذاق لا يُقاوم'
+  const ctaText = h.cta_text ?? 'تسوق الآن'
+  const ctaLink = h.cta_link ?? '#products'
+
   return (
     <section className="hero" id="home">
-      <div className="hero-bg" style={{ backgroundImage: `url(${heroImg})` }} />
+      <div className="hero-bg" style={{ backgroundImage: `url(${image})` }} role="img" aria-label={h.alt || line1} />
       <div className="hero-overlay" />
 
       <div className="container hero-content">
         <div className="hero-flourish"><Flourish /></div>
         <h1 className="hero-title">
-          حلويات عربية فاخرة
-          <span className="hero-title-accent">بمذاق لا يُقاوم</span>
+          {line1}
+          {line2 && <span className="hero-title-accent">{line2}</span>}
         </h1>
-        <a href="#products" className="btn-outline hero-cta">
-          تسوق الآن
+        <a href={ctaLink} className="btn-outline hero-cta">
+          {ctaText}
           <ChevronLeft size={18} />
         </a>
       </div>

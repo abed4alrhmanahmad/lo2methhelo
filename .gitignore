@@ -4,3 +4,8 @@ dist-ssr
 *.local
 .DS_Store
 .vite
+
+# Environment variables (Neon connection strings, secrets)
+.env
+.env.*
+!.env.example

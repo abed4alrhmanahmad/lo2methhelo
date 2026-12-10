@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import './Checkout.css'
 import PageBanner from '../components/PageBanner'
 import { useCart } from '../context/CartContext'
+import { useCustomerAuth } from '../context/CustomerAuthContext'
+import { customerApi } from '../api/customerApi'
 import { CURRENCY } from '../data/content'
+import { api } from '../api/client'
 import { CheckCircle, TruckIcon } from '../components/Icons'
 
 const payments = [
@@ -14,10 +17,37 @@ const payments = [
 
 export default function Checkout() {
   const { items, subtotal, clear } = useCart()
+  const { isAuthenticated, customer } = useCustomerAuth()
   const [form, setForm] = useState({ name: '', phone: '', city: '', address: '', notes: '' })
   const [payment, setPayment] = useState('cod')
   const [errors, setErrors] = useState({})
   const [placed, setPlaced] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [addresses, setAddresses] = useState([])
+
+  // Prefill name/phone for a logged-in customer and load saved addresses (UX only;
+  // the order is linked to the account server-side via the session, not this form).
+  useEffect(() => {
+    if (!isAuthenticated) { setAddresses([]); return }
+    if (customer) setForm((f) => ({ ...f, name: f.name || customer.name || '', phone: f.phone || customer.phone || '' }))
+    let active = true
+    customerApi.listAddresses().then((list) => { if (active) setAddresses(list || []) }).catch(() => {})
+    return () => { active = false }
+  }, [isAuthenticated, customer])
+
+  const useAddress = (id) => {
+    const a = addresses.find((x) => String(x.id) === String(id))
+    if (!a) return
+    setForm((f) => ({
+      ...f,
+      name: a.recipient_name || f.name,
+      phone: a.phone || f.phone,
+      city: a.city || f.city,
+      address: [a.street, a.instructions].filter(Boolean).join(' — ') || f.address,
+    }))
+    setErrors({})
+  }
 
   if (items.length === 0 && !placed) {
     return <Navigate to="/cart" replace />
@@ -39,13 +69,29 @@ export default function Checkout() {
     return Object.keys(e).length === 0
   }
 
-  const submit = (ev) => {
+  const submit = async (ev) => {
     ev.preventDefault()
     if (!validate()) return
-    const orderNo = 'LH-' + Math.floor(100000 + Math.random() * 900000)
-    setPlaced({ orderNo, name: form.name })
-    clear()
-    window.scrollTo(0, 0)
+    setSubmitting(true)
+    setSubmitError('')
+    try {
+      const res = await api.post('/orders', {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        city: form.city.trim(),
+        address: form.address.trim(),
+        notes: form.notes.trim(),
+        payment_method: payment,
+        items: items.map((i) => ({ id: i.id, qty: i.qty })),
+      })
+      setPlaced({ orderNo: res.order_no, name: form.name })
+      clear()
+      window.scrollTo(0, 0)
+    } catch (ex) {
+      setSubmitError(ex.message || 'تعذّر إرسال الطلب، حاول مرة أخرى.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (placed) {
@@ -59,10 +105,6 @@ export default function Checkout() {
             <p className="order-no">رقم الطلب: <strong>{placed.orderNo}</strong></p>
             <p className="success-text">
               تم تسجيل طلبك بنجاح. سيتواصل معك فريقنا قريباً لتأكيد التفاصيل والتوصيل.
-            </p>
-            <p className="demo-note">
-              ملاحظة: هذا المتجر نسخة تجريبية للواجهة الأمامية فقط ولا يوجد نظام خلفي، لذلك لم يتم
-              إرسال الطلب فعلياً ولن يتم أي تحصيل مالي.
             </p>
             <div className="success-actions">
               <Link to="/products" className="btn-gold">متابعة التسوق</Link>
@@ -82,6 +124,19 @@ export default function Checkout() {
           <div className="checkout-main">
             <section className="info-card checkout-section">
               <h3 className="inner-title">معلومات العميل</h3>
+              {addresses.length > 0 && (
+                <div className="field full saved-address-pick">
+                  <label>اختر عنواناً محفوظاً</label>
+                  <select defaultValue="" onChange={(e) => useAddress(e.target.value)}>
+                    <option value="" disabled>— عناويني المحفوظة —</option>
+                    {addresses.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.city} — {a.street}{a.is_default ? ' (افتراضي)' : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div className="form-grid">
                 <div className={`field${errors.name ? ' invalid' : ''}`}>
                   <label>الاسم الكامل <span className="req">*</span></label>
@@ -149,8 +204,10 @@ export default function Checkout() {
             <div className="summary-row"><span>المجموع الفرعي</span><span>{subtotal} {CURRENCY}</span></div>
             <div className="summary-row"><span>الشحن</span><span className="muted">يُحدّد لاحقاً</span></div>
             <div className="summary-row total"><span>الإجمالي</span><span>{subtotal} {CURRENCY}</span></div>
-            <button type="submit" className="btn-gold btn-block">تأكيد الطلب</button>
-            <p className="summary-note">نسخة تجريبية — لن يتم تنفيذ عملية دفع فعلية.</p>
+            {submitError && <p className="error-text" role="alert">{submitError}</p>}
+            <button type="submit" className="btn-gold btn-block" disabled={submitting}>
+              {submitting ? 'جارٍ إرسال الطلب...' : 'تأكيد الطلب'}
+            </button>
           </aside>
         </form>
       </div>

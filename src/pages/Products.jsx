@@ -3,11 +3,14 @@ import { useSearchParams } from 'react-router-dom'
 import './Products.css'
 import PageBanner from '../components/PageBanner'
 import ProductCard from '../components/ProductCard'
-import { products, categories, sortOptions } from '../data/content'
+import { sortOptions } from '../data/content'
+import { useContent } from '../context/ContentContext'
 import { SearchIcon } from '../components/Icons'
 import bannerImg from '../assets/images/cat-baklava.jpg'
 
 export default function Products() {
+  const { products, categories, block } = useContent()
+  const cb = block('page.products', {}).banner || {}
   const [params, setParams] = useSearchParams()
   const search = params.get('search') || ''
   const category = params.get('category') || 'all'
@@ -36,15 +39,15 @@ export default function Products() {
       default: break
     }
     return list
-  }, [category, search, sort])
+  }, [products, category, search, sort])
 
   return (
     <>
       <PageBanner
-        title="منتجاتنا"
-        subtitle="تشكيلة كاملة من حلوياتنا الفاخرة المحضّرة طازجة بعناية"
+        title={cb.title || 'منتجاتنا'}
+        subtitle={cb.subtitle || 'تشكيلة كاملة من حلوياتنا الفاخرة المحضّرة طازجة بعناية'}
         crumbs={[{ label: 'المنتجات' }]}
-        image={bannerImg}
+        image={cb.image_url || bannerImg}
       />
 
       <div className="container page products-page">

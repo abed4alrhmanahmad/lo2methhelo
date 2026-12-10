@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom'
 import './LatestProducts.css'
-import { getLatest } from '../data/content'
+import { useContent } from '../context/ContentContext'
 import ProductCard from './ProductCard'
 import { ChevronLeft } from './Icons'
 
 export default function LatestProducts() {
+  const { getLatest, section } = useContent()
+  const s = section('latest')
+  if (s.is_visible === false) return null
   const latest = getLatest()
   return (
     <section className="section products-section" id="products">
       <div className="container">
         <div className="section-head">
           <span className="rule left" />
-          <h2>أحدث المنتجات</h2>
+          <h2>{s.title || 'أحدث المنتجات'}</h2>
           <span className="rule" />
         </div>
         <div className="products-grid">

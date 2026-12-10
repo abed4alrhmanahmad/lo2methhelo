@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import './Contact.css'
 import PageBanner from '../components/PageBanner'
-import { site } from '../data/content'
+import { useContent } from '../context/ContentContext'
+import { api } from '../api/client'
 import bannerImg from '../assets/images/prod-basbousa.jpg'
 import {
   PhoneIcon, WhatsappIcon, EnvelopeIcon, MapPinIcon, ClockIcon, CheckCircle,
@@ -11,16 +12,20 @@ import {
 const socialIcon = { instagram: InstagramIcon, facebook: FacebookIcon, tiktok: TiktokIcon, youtube: YoutubeIcon }
 
 export default function Contact() {
+  const { site, block } = useContent()
+  const cb = block('page.contact', {}).banner || {}
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const setField = (k, v) => {
     setForm((f) => ({ ...f, [k]: v }))
     if (errors[k]) setErrors((e) => ({ ...e, [k]: undefined }))
   }
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
     const err = {}
     if (!form.name.trim()) err.name = 'الاسم مطلوب'
@@ -28,19 +33,32 @@ export default function Contact() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) err.email = 'بريد إلكتروني غير صالح'
     if (!form.message.trim()) err.message = 'الرسالة مطلوبة'
     setErrors(err)
-    if (Object.keys(err).length === 0) {
+    if (Object.keys(err).length > 0) return
+
+    setSubmitting(true)
+    setSubmitError('')
+    try {
+      await api.post('/contact', {
+        name: form.name.trim(),
+        email: form.email.trim(),
+        message: form.message.trim(),
+      })
       setSent(true)
       setForm({ name: '', email: '', message: '' })
+    } catch (ex) {
+      setSubmitError(ex.message || 'تعذّر إرسال الرسالة، حاول مرة أخرى.')
+    } finally {
+      setSubmitting(false)
     }
   }
 
   return (
     <>
       <PageBanner
-        title="تواصل معنا"
-        subtitle="يسعدنا تواصلك معنا في أي وقت، نحن هنا لمساعدتك"
-        crumbs={[{ label: 'تواصل معنا' }]}
-        image={bannerImg}
+        title={cb.title || 'تواصل معنا'}
+        subtitle={cb.subtitle || 'يسعدنا تواصلك معنا في أي وقت، نحن هنا لمساعدتك'}
+        crumbs={[{ label: cb.title || 'تواصل معنا' }]}
+        image={cb.image_url || bannerImg}
       />
 
       <div className="container page contact-page">
@@ -88,7 +106,6 @@ export default function Contact() {
                 <div className="success-icon"><CheckCircle size={54} /></div>
                 <h3>تم إرسال رسالتك!</h3>
                 <p>شكراً لتواصلك معنا، سنردّ عليك في أقرب وقت ممكن.</p>
-                <p className="demo-note">نسخة تجريبية للواجهة فقط — لم يتم إرسال الرسالة إلى خادم فعلي.</p>
                 <button className="btn-gold" onClick={() => setSent(false)}>إرسال رسالة أخرى</button>
               </div>
             ) : (
@@ -108,7 +125,10 @@ export default function Contact() {
                   <textarea value={form.message} onChange={(e) => setField('message', e.target.value)} placeholder="اكتب رسالتك هنا..." />
                   {errors.message && <span className="error-text">{errors.message}</span>}
                 </div>
-                <button type="submit" className="btn-gold btn-block">إرسال الرسالة</button>
+                {submitError && <span className="error-text" role="alert">{submitError}</span>}
+                <button type="submit" className="btn-gold btn-block" disabled={submitting}>
+                  {submitting ? 'جارٍ الإرسال...' : 'إرسال الرسالة'}
+                </button>
               </form>
             )}
           </div>

@@ -2,20 +2,22 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './FAQ.css'
 import PageBanner from '../components/PageBanner'
-import { faqs } from '../data/content'
+import { useContent } from '../context/ContentContext'
 import bannerImg from '../assets/images/cat-oriental.jpg'
 import { PlusIcon, MinusIcon } from '../components/Icons'
 
 export default function FAQ() {
+  const { faqs, block } = useContent()
+  const cb = block('page.faq', {}).banner || {}
   const [open, setOpen] = useState(0)
 
   return (
     <>
       <PageBanner
-        title="الأسئلة الشائعة"
-        subtitle="كل ما تريد معرفته عن منتجاتنا وخدماتنا"
-        crumbs={[{ label: 'الأسئلة الشائعة' }]}
-        image={bannerImg}
+        title={cb.title || 'الأسئلة الشائعة'}
+        subtitle={cb.subtitle || 'كل ما تريد معرفته عن منتجاتنا وخدماتنا'}
+        crumbs={[{ label: cb.title || 'الأسئلة الشائعة' }]}
+        image={cb.image_url || bannerImg}
       />
 
       <div className="container page page-narrow faq-page">

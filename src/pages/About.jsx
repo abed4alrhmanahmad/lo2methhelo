@@ -1,52 +1,73 @@
 import { Link } from 'react-router-dom'
 import './About.css'
 import PageBanner from '../components/PageBanner'
-import aboutImg from '../assets/images/hero.jpg'
-import storyImg from '../assets/images/cat-oriental.jpg'
-import bannerImg from '../assets/images/prod-barazek.jpg'
+import { useContent } from '../context/ContentContext'
 import { LeafIcon, TruckIcon, GiftIcon, StarIcon, ChevronLeft } from '../components/Icons'
 
-const features = [
-  { Icon: LeafIcon, title: 'مكوّنات طازجة', text: 'نختار أجود المكوّنات الطبيعية ونحضّر حلوياتنا طازجة يومياً دون مواد حافظة.' },
-  { Icon: StarIcon, title: 'جودة فاخرة', text: 'وصفات أصيلة بأيادٍ خبيرة تمنحك مذاقاً عربياً لا يُقاوم في كل قطعة.' },
-  { Icon: GiftIcon, title: 'تغليف أنيق', text: 'تغليف راقٍ يليق بالهدايا والمناسبات الخاصة بلمسة فخامة مميزة.' },
-  { Icon: TruckIcon, title: 'توصيل موثوق', text: 'نوصل طلباتك بعناية وسرعة لتصلك بأفضل حالة وأشهى طعم.' }
-]
+const featureIcon = { leaf: LeafIcon, star: StarIcon, gift: GiftIcon, truck: TruckIcon }
 
-const stats = [
-  { num: '+15', label: 'سنة خبرة' },
-  { num: '+50', label: 'صنف حلويات' },
-  { num: '+10K', label: 'عميل سعيد' },
-  { num: '100%', label: 'مكوّنات طبيعية' }
-]
+const fallback = {
+  banner: { title: 'قصتنا', subtitle: 'قصة شغف بالحلويات العربية الأصيلة منذ البداية', image_url: '/images/prod-barazek.jpg' },
+  intro: {
+    eyebrow: 'لقمة حلو',
+    title: 'نصنع الحلاوة بشغف منذ سنوات',
+    image_url: '/images/hero.jpg',
+    paragraphs: [
+      'في «لقمة حلو» نؤمن أن الحلويات ليست مجرد طعام، بل لحظات فرح تُشارك مع الأحبّة. نقدّم تشكيلة واسعة من الحلويات العربية الفاخرة — من البقلاوة والكنافة إلى المعمول والتورتة — محضّرة بوصفات أصيلة ومكوّنات مختارة بعناية.',
+      'رسالتنا أن نقدّم لكم مذاقاً أصيلاً بجودة عالية وخدمة مميزة، لنكون الخيار الأول لكل مناسباتكم السعيدة.',
+    ],
+  },
+  stats: [
+    { num: '+15', label: 'سنة خبرة' },
+    { num: '+50', label: 'صنف حلويات' },
+    { num: '+10K', label: 'عميل سعيد' },
+    { num: '100%', label: 'مكوّنات طبيعية' },
+  ],
+  features_title: 'لماذا لقمة حلو؟',
+  features: [
+    { icon: 'leaf', title: 'مكوّنات طازجة', text: 'نختار أجود المكوّنات الطبيعية ونحضّر حلوياتنا طازجة يومياً دون مواد حافظة.' },
+    { icon: 'star', title: 'جودة فاخرة', text: 'وصفات أصيلة بأيادٍ خبيرة تمنحك مذاقاً عربياً لا يُقاوم في كل قطعة.' },
+    { icon: 'gift', title: 'تغليف أنيق', text: 'تغليف راقٍ يليق بالهدايا والمناسبات الخاصة بلمسة فخامة مميزة.' },
+    { icon: 'truck', title: 'توصيل موثوق', text: 'نوصل طلباتك بعناية وسرعة لتصلك بأفضل حالة وأشهى طعم.' },
+  ],
+  story: {
+    eyebrow: 'قصتنا',
+    title: 'من المطبخ إلى قلوبكم',
+    image_url: '/images/cat-oriental.jpg',
+    paragraphs: [
+      'بدأت رحلتنا من حبّ الحلويات الشرقية ورغبة في الحفاظ على الوصفات التراثية وتقديمها بأسلوب عصري وفخم. اليوم، نفخر بأن نكون جزءاً من أحلى لحظاتكم، من ضيافة الأصدقاء إلى احتفالات الأعياد والمناسبات.',
+      'نحرص على كل تفصيل — من اختيار الفستق الحلبي والتمر الفاخر إلى لحظة التغليف — لنضمن تجربة لا تُنسى في كل طلب.',
+    ],
+  },
+}
 
 export default function About() {
+  const { block } = useContent()
+  const c = block('page.about', fallback)
+  const banner = c.banner || fallback.banner
+  const intro = c.intro || fallback.intro
+  const stats = c.stats || fallback.stats
+  const features = c.features || fallback.features
+  const story = c.story || fallback.story
+
   return (
     <>
       <PageBanner
-        title="قصتنا"
-        subtitle="قصة شغف بالحلويات العربية الأصيلة منذ البداية"
+        title={banner.title}
+        subtitle={banner.subtitle}
         crumbs={[{ label: 'من نحن' }]}
-        image={bannerImg}
+        image={banner.image_url}
       />
 
       <div className="container page about-page">
         <div className="about-intro">
           <div className="about-intro-img">
-            <img src={aboutImg} alt="حلويات لقمة حلو" />
+            <img src={intro.image_url} alt={intro.title} />
           </div>
           <div className="about-intro-text">
-            <span className="eyebrow">لقمة حلو</span>
-            <h2>نصنع الحلاوة بشغف منذ سنوات</h2>
-            <p>
-              في «لقمة حلو» نؤمن أن الحلويات ليست مجرد طعام، بل لحظات فرح تُشارك مع الأحبّة. نقدّم
-              تشكيلة واسعة من الحلويات العربية الفاخرة — من البقلاوة والكنافة إلى المعمول والتورتة —
-              محضّرة بوصفات أصيلة ومكوّنات مختارة بعناية.
-            </p>
-            <p>
-              رسالتنا أن نقدّم لكم مذاقاً أصيلاً بجودة عالية وخدمة مميزة، لنكون الخيار الأول لكل
-              مناسباتكم السعيدة.
-            </p>
+            <span className="eyebrow">{intro.eyebrow}</span>
+            <h2>{intro.title}</h2>
+            {(intro.paragraphs || []).map((p, i) => <p key={i}>{p}</p>)}
             <Link to="/products" className="btn-gold">تصفّح منتجاتنا <ChevronLeft size={15} /></Link>
           </div>
         </div>
@@ -60,33 +81,28 @@ export default function About() {
           ))}
         </div>
 
-        <h2 className="inner-title center about-why">لماذا لقمة حلو؟</h2>
+        <h2 className="inner-title center about-why">{c.features_title || fallback.features_title}</h2>
         <div className="feature-grid">
-          {features.map((f) => (
-            <div className="feature-card" key={f.title}>
-              <div className="feature-icon"><f.Icon size={26} /></div>
-              <h3>{f.title}</h3>
-              <p>{f.text}</p>
-            </div>
-          ))}
+          {features.map((f) => {
+            const Icon = featureIcon[f.icon] || LeafIcon
+            return (
+              <div className="feature-card" key={f.title}>
+                <div className="feature-icon"><Icon size={26} /></div>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </div>
+            )
+          })}
         </div>
 
         <div className="about-story">
           <div className="about-story-text">
-            <span className="eyebrow">قصتنا</span>
-            <h2>من المطبخ إلى قلوبكم</h2>
-            <p>
-              بدأت رحلتنا من حبّ الحلويات الشرقية ورغبة في الحفاظ على الوصفات التراثية وتقديمها
-              بأسلوب عصري وفخم. اليوم، نفخر بأن نكون جزءاً من أحلى لحظاتكم، من ضيافة الأصدقاء إلى
-              احتفالات الأعياد والمناسبات.
-            </p>
-            <p>
-              نحرص على كل تفصيل — من اختيار الفستق الحلبي والتمر الفاخر إلى لحظة التغليف — لنضمن
-              تجربة لا تُنسى في كل طلب.
-            </p>
+            <span className="eyebrow">{story.eyebrow}</span>
+            <h2>{story.title}</h2>
+            {(story.paragraphs || []).map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <div className="about-story-img">
-            <img src={storyImg} alt="قصتنا" />
+            <img src={story.image_url} alt={story.title} />
           </div>
         </div>
       </div>
